@@ -1,0 +1,3 @@
+# No third-party dependencies. Runs on the Python standard library (3.9+).
+# A real LLM backend (e.g. the openai package) would be added here when the
+# StubLLM in src/llm.py is swapped for a live client.

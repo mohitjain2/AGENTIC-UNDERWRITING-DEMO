@@ -1,0 +1,99 @@
+{
+  "borrower_id": "borrower_003",
+  "recommendation": "INCOMPLETE",
+  "analysis": {
+    "monthly_income": 3800.0,
+    "existing_monthly_debt": null,
+    "loan_amount_requested": 10000.0,
+    "loan_term_months": null,
+    "monthly_payment": 10200.0,
+    "dsr": 2.684,
+    "income_verified": true,
+    "risk_score": 50
+  },
+  "reasons": [
+    "DSR 268% is above the 55% ceiling",
+    "income verified against bank statement"
+  ],
+  "missing_fields": [
+    "existing_monthly_debt",
+    "loan_term_months"
+  ],
+  "follow_ups_sent": [
+    "Do you have any existing loan or card repayments each month? If so, how much?",
+    "Over how many months would you like to repay?"
+  ],
+  "trace": {
+    "monthly_income": {
+      "value": 3800.0,
+      "source": "bank_statement.csv",
+      "confidence": 0.95,
+      "conflict": false,
+      "resolution_note": "",
+      "candidates": [
+        {
+          "value": 3800.0,
+          "source": "bank_statement.csv",
+          "confidence": 0.95
+        }
+      ]
+    },
+    "full_name": {
+      "value": "Grace Lim",
+      "source": "whatsapp.txt",
+      "confidence": 0.6,
+      "conflict": false,
+      "resolution_note": "",
+      "candidates": [
+        {
+          "value": "Grace Lim",
+          "source": "whatsapp.txt",
+          "confidence": 0.6
+        }
+      ]
+    },
+    "stated_income": {
+      "value": 3800.0,
+      "source": "whatsapp.txt",
+      "confidence": 0.6,
+      "conflict": false,
+      "resolution_note": "",
+      "candidates": [
+        {
+          "value": 3800.0,
+          "source": "whatsapp.txt",
+          "confidence": 0.6
+        }
+      ]
+    },
+    "loan_amount_requested": {
+      "value": 10000.0,
+      "source": "whatsapp.txt",
+      "confidence": 0.6,
+      "conflict": false,
+      "resolution_note": "",
+      "candidates": [
+        {
+          "value": 10000.0,
+          "source": "whatsapp.txt",
+          "confidence": 0.6
+        }
+      ]
+    }
+  },
+  "run_metrics": {
+    "llm_calls": 1,
+    "llm_failures": 0,
+    "messages_seen": 2,
+    "latency_ms": 0.1,
+    "model": "stub"
+  },
+  "agent_log": [
+    "=== assessing borrower_003 ===",
+    "derived verified income 3800 from 3 salary credits in bank_statement.csv",
+    "collected 3 field(s) from whatsapp.txt",
+    "required field 'existing_monthly_debt' missing -> drafted follow-up",
+    "required field 'loan_term_months' missing -> drafted follow-up",
+    "recommendation: INCOMPLETE (risk 50, DSR 268%)"
+  ]
+}

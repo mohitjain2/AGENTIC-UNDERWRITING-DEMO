@@ -1,0 +1,133 @@
+{
+  "borrower_id": "borrower_001",
+  "recommendation": "APPROVE",
+  "analysis": {
+    "monthly_income": 4200.0,
+    "existing_monthly_debt": 300.0,
+    "loan_amount_requested": 15000.0,
+    "loan_term_months": 18,
+    "monthly_payment": 1000.53,
+    "dsr": 0.31,
+    "income_verified": true,
+    "risk_score": 100
+  },
+  "reasons": [
+    "DSR 31% is within appetite",
+    "income verified against bank statement"
+  ],
+  "missing_fields": [],
+  "follow_ups_sent": [],
+  "trace": {
+    "monthly_income": {
+      "value": 4200.0,
+      "source": "bank_statement.csv",
+      "confidence": 0.95,
+      "conflict": false,
+      "resolution_note": "",
+      "candidates": [
+        {
+          "value": 4200.0,
+          "source": "bank_statement.csv",
+          "confidence": 0.95
+        }
+      ]
+    },
+    "full_name": {
+      "value": "Maria Santos",
+      "source": "whatsapp.txt",
+      "confidence": 0.6,
+      "conflict": false,
+      "resolution_note": "",
+      "candidates": [
+        {
+          "value": "Maria Santos",
+          "source": "whatsapp.txt",
+          "confidence": 0.6
+        }
+      ]
+    },
+    "stated_income": {
+      "value": 4200.0,
+      "source": "whatsapp.txt",
+      "confidence": 0.6,
+      "conflict": false,
+      "resolution_note": "",
+      "candidates": [
+        {
+          "value": 4200.0,
+          "source": "whatsapp.txt",
+          "confidence": 0.6
+        }
+      ]
+    },
+    "existing_monthly_debt": {
+      "value": 300.0,
+      "source": "whatsapp.txt",
+      "confidence": 0.6,
+      "conflict": false,
+      "resolution_note": "",
+      "candidates": [
+        {
+          "value": 300.0,
+          "source": "whatsapp.txt",
+          "confidence": 0.6
+        }
+      ]
+    },
+    "loan_amount_requested": {
+      "value": 15000.0,
+      "source": "whatsapp.txt",
+      "confidence": 0.6,
+      "conflict": false,
+      "resolution_note": "",
+      "candidates": [
+        {
+          "value": 15000.0,
+          "source": "whatsapp.txt",
+          "confidence": 0.6
+        }
+      ]
+    },
+    "loan_term_months": {
+      "value": 18,
+      "source": "whatsapp.txt",
+      "confidence": 0.6,
+      "conflict": false,
+      "resolution_note": "",
+      "candidates": [
+        {
+          "value": 18,
+          "source": "whatsapp.txt",
+          "confidence": 0.6
+        }
+      ]
+    },
+    "employer": {
+      "value": "Cebu Retail Group",
+      "source": "whatsapp.txt",
+      "confidence": 0.6,
+      "conflict": false,
+      "resolution_note": "",
+      "candidates": [
+        {
+          "value": "Cebu Retail Group",
+          "source": "whatsapp.txt",
+          "confidence": 0.6
+        }
+      ]
+    }
+  },
+  "run_metrics": {
+    "llm_calls": 1,
+    "llm_failures": 0,
+    "messages_seen": 2,
+    "latency_ms": 1.2,
+    "model": "stub"
+  },
+  "agent_log": [
+    "=== assessing borrower_001 ===",
+    "derived verified income 4200 from 3 salary credits in bank_statement.csv",
+    "collected 6 field(s) from whatsapp.txt",
+    "recommendation: APPROVE (risk 100, DSR 31%)"
+  ]
+}

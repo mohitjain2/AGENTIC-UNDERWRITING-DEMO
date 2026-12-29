@@ -1,0 +1,141 @@
+{
+  "borrower_id": "borrower_002",
+  "recommendation": "REFER_TO_COMMITTEE",
+  "analysis": {
+    "monthly_income": 4200.0,
+    "existing_monthly_debt": 400.0,
+    "loan_amount_requested": 20000.0,
+    "loan_term_months": 18,
+    "monthly_payment": 1334.04,
+    "dsr": 0.413,
+    "income_verified": true,
+    "risk_score": 65
+  },
+  "reasons": [
+    "DSR 41% is in the review band",
+    "income verified against bank statement",
+    "one or more fields had conflicting sources"
+  ],
+  "missing_fields": [],
+  "follow_ups_sent": [],
+  "trace": {
+    "monthly_income": {
+      "value": 4200.0,
+      "source": "bank_statement.csv",
+      "confidence": 0.95,
+      "conflict": false,
+      "resolution_note": "",
+      "candidates": [
+        {
+          "value": 4200.0,
+          "source": "bank_statement.csv",
+          "confidence": 0.95
+        }
+      ]
+    },
+    "loan_amount_requested": {
+      "value": 20000.0,
+      "source": "email.txt",
+      "confidence": 0.75,
+      "conflict": true,
+      "resolution_note": "candidates disagreed (25000 [whatsapp.txt] vs 20000 [email.txt]); used email.txt as highest-trust source",
+      "candidates": [
+        {
+          "value": 20000.0,
+          "source": "email.txt",
+          "confidence": 0.75
+        },
+        {
+          "value": 25000.0,
+          "source": "whatsapp.txt",
+          "confidence": 0.6
+        }
+      ]
+    },
+    "employer": {
+      "value": "Manila Foods",
+      "source": "email.txt",
+      "confidence": 0.75,
+      "conflict": false,
+      "resolution_note": "",
+      "candidates": [
+        {
+          "value": "Manila Foods",
+          "source": "email.txt",
+          "confidence": 0.75
+        }
+      ]
+    },
+    "full_name": {
+      "value": "Juan Dela Cruz",
+      "source": "whatsapp.txt",
+      "confidence": 0.6,
+      "conflict": false,
+      "resolution_note": "",
+      "candidates": [
+        {
+          "value": "Juan Dela Cruz",
+          "source": "whatsapp.txt",
+          "confidence": 0.6
+        }
+      ]
+    },
+    "stated_income": {
+      "value": 5000.0,
+      "source": "whatsapp.txt",
+      "confidence": 0.6,
+      "conflict": false,
+      "resolution_note": "",
+      "candidates": [
+        {
+          "value": 5000.0,
+          "source": "whatsapp.txt",
+          "confidence": 0.6
+        }
+      ]
+    },
+    "existing_monthly_debt": {
+      "value": 400.0,
+      "source": "whatsapp.txt",
+      "confidence": 0.6,
+      "conflict": false,
+      "resolution_note": "",
+      "candidates": [
+        {
+          "value": 400.0,
+          "source": "whatsapp.txt",
+          "confidence": 0.6
+        }
+      ]
+    },
+    "loan_term_months": {
+      "value": 18,
+      "source": "whatsapp.txt",
+      "confidence": 0.6,
+      "conflict": false,
+      "resolution_note": "",
+      "candidates": [
+        {
+          "value": 18,
+          "source": "whatsapp.txt",
+          "confidence": 0.6
+        }
+      ]
+    }
+  },
+  "run_metrics": {
+    "llm_calls": 2,
+    "llm_failures": 0,
+    "messages_seen": 3,
+    "latency_ms": 0.3,
+    "model": "stub"
+  },
+  "agent_log": [
+    "=== assessing borrower_002 ===",
+    "derived verified income 4200 from 3 salary credits in bank_statement.csv",
+    "collected 2 field(s) from email.txt",
+    "collected 5 field(s) from whatsapp.txt",
+    "reconciled 'loan_amount_requested': candidates disagreed (25000 [whatsapp.txt] vs 20000 [email.txt]); used email.txt as highest-trust source",
+    "recommendation: REFER_TO_COMMITTEE (risk 65, DSR 41%)"
+  ]
+}
